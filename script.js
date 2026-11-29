@@ -50,6 +50,12 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  /* security helpers */
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeYtId(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id)) ? String(id) : ''; }
+  function safeCheckout(u) { return typeof u === 'string' && /^https:\/\/[a-z0-9-]+\.lemonsqueezy\.com\/checkout\/buy\/[0-9a-f-]{36}$/i.test(u) ? u : ''; }
+  function safeHttps(u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
+  function safeEmail(m) { return /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(m) ? m : ''; }
   function imgUrl(d, n) { return MEDIA.dir + DECKS[d].slug + '-' + pad(n) + '.' + MEDIA.ext; }
   function ytPoster(id, q) { return 'https://i.ytimg.com/vi/' + id + '/' + (q || 'maxresdefault') + '.jpg'; }
   function usd(x) { return '$' + x.toFixed(2); }
@@ -63,16 +69,16 @@
   $$('[data-price]').forEach(function (e) { e.textContent = '$' + PRICE[e.dataset.price]; });
   $$('[data-regular]').forEach(function (e) { e.textContent = '$' + REGULAR; });
   $$('[data-off]').forEach(function (e) { e.textContent = pct(REGULAR, PRICE[1]) + '% off'; });
-  $$('[data-email]').forEach(function (e) { e.textContent = EMAIL; if (e.tagName === 'A') e.href = 'mailto:' + EMAIL; });
+  $$('[data-email]').forEach(function (e) { e.textContent = EMAIL; if (e.tagName === 'A' && safeEmail(EMAIL)) e.href = 'mailto:' + EMAIL; });
   $$('[data-perslide]').forEach(function (e) { var d = +e.dataset.perslide; e.textContent = 'About ' + usd(PRICE[1] / DECKS[d].slides) + ' per slide'; });
   var allSlides = DECKS.reduce(function (a, d) { return a + d.slides; }, 0);
   $$('[data-allper]').forEach(function (e) { e.textContent = 'About ' + usd(PRICE[4] / allSlides) + ' per slide across ' + allSlides + ' slides'; });
   $$('[data-allper-stat]').forEach(function (e) { e.textContent = usd(PRICE[4] / allSlides); });
-  if (BEHANCE) { var b = $('#behance'); b.href = BEHANCE; b.parentNode.hidden = false; }
+  if (BEHANCE && safeHttps(BEHANCE)) { var b = $('#behance'); b.href = safeHttps(BEHANCE); b.parentNode.hidden = false; }
 
   /* ---- checkout buttons (provider-agnostic: every buy button is <a data-variant>) ---- */
   function setLink(a, v) {
-    var url = CHECKOUT.links[v];
+    var url = safeCheckout(CHECKOUT.links[v]);
     a.dataset.variant = v;
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.removeAttribute('aria-disabled'); }
     else { a.href = '#templates'; a.removeAttribute('target'); a.setAttribute('aria-disabled', 'true'); }
@@ -96,6 +102,8 @@
 
   /* ---- YouTube facade: loads the player only on click ---- */
   function playVideo(frame, id, title) {
+    id = safeYtId(id); if (!id) return;
+    title = esc(title);
     frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     var f = $('iframe', frame); if (f) f.focus();
   }
@@ -186,9 +194,9 @@
     var D = DECKS[cur.d], it = cur.items[cur.i];
     lbFrame.style.setProperty('--p1', D.p1); lbFrame.style.setProperty('--p2', D.p2);
     if (it.t === 'v') {
-      lbFrame.innerHTML = '<button class="vbtn" type="button" data-yt="' + D.video + '" data-title="' + D.title + ' video" aria-label="Play video: ' + D.title + '"><img class="poster" data-poster="1" data-id="' + D.video + '" src="' + ytPoster(D.video) + '" alt="" width="1280" height="720"><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>';
+      lbFrame.innerHTML = '<button class="vbtn" type="button" data-yt="' + esc(safeYtId(D.video)) + '" data-title="' + esc(D.title) + ' video" aria-label="Play video: ' + esc(D.title) + '"><img class="poster" data-poster="1" data-id="' + esc(safeYtId(D.video)) + '" src="' + ytPoster(safeYtId(D.video)) + '" alt="" width="1280" height="720"><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>';
     } else {
-      lbFrame.innerHTML = '<img src="' + imgUrl(cur.d, it.n) + '" alt="' + D.title + ', slide ' + it.n + ' of ' + MEDIA.count + '" width="1600" height="900">';
+      lbFrame.innerHTML = '<img src="' + imgUrl(cur.d, it.n) + '" alt="' + esc(D.title) + ', slide ' + it.n + ' of ' + MEDIA.count + '" width="1600" height="900">';
       var im = $('img', lbFrame);
       im.addEventListener('error', function () { im.remove(); lbFrame.insertAdjacentHTML('beforeend', '<div class="missing">Slide preview not available yet</div>'); });
       var nx = cur.items[(cur.i + 1) % cur.items.length]; if (nx.t === 'i') new Image().src = imgUrl(cur.d, nx.n);
