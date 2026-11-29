@@ -13,7 +13,23 @@
     //  1 Finance | 2 Digital Marketing | 3 Business Plan | 4 Product Management
     //  5 A+B | 6 A+C | 7 A+D | 8 B+C | 9 B+D | 10 C+D
     //  11 A+B+C | 12 A+B+D | 13 A+C+D | 14 B+C+D | 15 all four
-    links: { 1: '', 2: '', 3: '', 4: '', 5: '', 6: '', 7: '', 8: '', 9: '', 10: '', 11: '', 12: '', 13: '', 14: '', 15: '' }
+    links: {
+      1: 'https://gentadeck.lemonsqueezy.com/checkout/buy/3f491aeb-aa70-49c3-8286-c47454356ab4',
+      2: 'https://gentadeck.lemonsqueezy.com/checkout/buy/01ac9161-9c70-4f23-a8cd-acc93648aec7',
+      3: 'https://gentadeck.lemonsqueezy.com/checkout/buy/03c85ae7-2ac8-449f-ad4c-2df3a64aef2d',
+      4: 'https://gentadeck.lemonsqueezy.com/checkout/buy/41c5e0c6-5385-453f-a36e-fa594a7c2733',
+      5: 'https://gentadeck.lemonsqueezy.com/checkout/buy/f5e064dc-0c00-404c-a48f-d8eec6f43c7c',
+      6: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c559ec94-56bc-4855-94a4-571f74d4c0b1',
+      7: 'https://gentadeck.lemonsqueezy.com/checkout/buy/67a03ec3-c4f2-4ae8-8837-3a8edb37cdc3',
+      8: 'https://gentadeck.lemonsqueezy.com/checkout/buy/94012856-87ae-4d67-af93-9df92dc31e8b',
+      9: 'https://gentadeck.lemonsqueezy.com/checkout/buy/0bdadd62-0edb-4dd7-b0f3-3274b2f7af90',
+      10: '',  // MISSING: paste link
+      11: '',  // MISSING: paste link
+      12: 'https://gentadeck.lemonsqueezy.com/checkout/buy/17e49156-2521-4c1a-9449-9701d9f4234e',
+      13: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c5693ad3-ecae-41b8-8c77-10f434c14a48',
+      14: 'https://gentadeck.lemonsqueezy.com/checkout/buy/036b88be-bfde-4dd2-9c12-a965b2c7552a',
+      15: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c809b7de-ad77-44d1-a17c-64ab23b7e148'
+    }
   };
   var PRICE = { 1: 19, 2: 34, 3: 43, 4: 49 };   // launch price in USD by number of decks (same as before)
   var REGULAR = 29;                             // regular single-deck price (shown crossed out)
