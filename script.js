@@ -25,7 +25,7 @@
       9: 'https://gentadeck.lemonsqueezy.com/checkout/buy/0bdadd62-0edb-4dd7-b0f3-3274b2f7af90',
       10: 'https://gentadeck.lemonsqueezy.com/checkout/buy/6fc8ce68-4b9c-4890-bc0d-8c814ee01f51',  
       11: 'https://gentadeck.lemonsqueezy.com/checkout/buy/17e49156-2521-4c1a-9449-9701d9f4234e',  
-      12: https://gentadeck.lemonsqueezy.com/checkout/buy/9cb38892-0c9c-4528-9f01-49e22f4a1b23
+      12: 'https://gentadeck.lemonsqueezy.com/checkout/buy/9cb38892-0c9c-4528-9f01-49e22f4a1b23',
       13: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c5693ad3-ecae-41b8-8c77-10f434c14a48',
       14: 'https://gentadeck.lemonsqueezy.com/checkout/buy/036b88be-bfde-4dd2-9c12-a965b2c7552a',
 	  15: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c809b7de-ad77-44d1-a17c-64ab23b7e148'
