@@ -52,6 +52,7 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function imgUrl(d, n) { return MEDIA.dir + DECKS[d].slug + '-' + pad(n) + '.' + MEDIA.ext; }
   function ytPoster(id, q) { return 'https://i.ytimg.com/vi/' + id + '/' + (q || 'maxresdefault') + '.jpg'; }
+  function usd(x) { return '$' + x.toFixed(2); }
   function pct(was, now) { return Math.round((was - now) / was * 100); }
 
   var toastEl = $('#toast'), toastT;
@@ -63,10 +64,10 @@
   $$('[data-regular]').forEach(function (e) { e.textContent = '$' + REGULAR; });
   $$('[data-off]').forEach(function (e) { e.textContent = pct(REGULAR, PRICE[1]) + '% off'; });
   $$('[data-email]').forEach(function (e) { e.textContent = EMAIL; if (e.tagName === 'A') e.href = 'mailto:' + EMAIL; });
-  $$('[data-perslide]').forEach(function (e) { var d = +e.dataset.perslide; e.textContent = 'About ' + Math.round(PRICE[1] / DECKS[d].slides * 100) + '¢ per slide'; });
+  $$('[data-perslide]').forEach(function (e) { var d = +e.dataset.perslide; e.textContent = 'About ' + usd(PRICE[1] / DECKS[d].slides) + ' per slide'; });
   var allSlides = DECKS.reduce(function (a, d) { return a + d.slides; }, 0);
-  $$('[data-allper]').forEach(function (e) { e.textContent = 'About ' + Math.round(PRICE[4] / allSlides * 100) + '¢ per slide across ' + allSlides + ' slides'; });
-  $$('[data-allper-stat]').forEach(function (e) { e.textContent = Math.round(PRICE[4] / allSlides * 100) + '¢'; });
+  $$('[data-allper]').forEach(function (e) { e.textContent = 'About ' + usd(PRICE[4] / allSlides) + ' per slide across ' + allSlides + ' slides'; });
+  $$('[data-allper-stat]').forEach(function (e) { e.textContent = usd(PRICE[4] / allSlides); });
   if (BEHANCE) { var b = $('#behance'); b.href = BEHANCE; b.parentNode.hidden = false; }
 
   /* ---- checkout buttons (provider-agnostic: every buy button is <a data-variant>) ---- */
@@ -155,7 +156,7 @@
     $('#bPrice').textContent = '$' + now;
     $('#bWas').textContent = n > 1 ? '$' + reg : '';
     $('#bSave').textContent = n ? 'Save $' + (reg - now) + ' (' + pct(reg, now) + '%) vs. regular prices' : 'Select at least one template';
-    $('#bPer').textContent = n ? 'About ' + Math.round(now / slides * 100) + '¢ per slide across ' + slides + ' slides' : '';
+    $('#bPer').textContent = n ? 'About ' + usd(now / slides) + ' per slide across ' + slides + ' slides' : '';
     $('#bTitle').textContent = n === 4 ? 'The complete GentaDeck bundle' : n ? n + (n > 1 ? ' templates' : ' template') + ' selected' : 'Build your bundle';
     if (v) setLink(bBtn, v); else { bBtn.dataset.variant = ''; bBtn.href = '#bundle'; bBtn.setAttribute('aria-disabled', 'true'); }
   }
@@ -213,7 +214,7 @@
     });
     $('#lbPrice').textContent = '$' + PRICE[1];
     $('#lbWas').textContent = '$' + REGULAR;
-    $('#lbPer').textContent = 'About ' + Math.round(PRICE[1] / D.slides * 100) + '¢ per slide · ' + D.slides + ' slides';
+    $('#lbPer').textContent = 'About ' + usd(PRICE[1] / D.slides) + ' per slide · ' + D.slides + ' slides';
     setLink(lbBuy, d + 1);
     renderStage();
     if (!lb.open) lb.showModal();
