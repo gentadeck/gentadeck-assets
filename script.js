@@ -73,6 +73,8 @@
     if (t.dataset.poster) { if (t.dataset.poster === '1') { t.dataset.poster = '2'; t.src = ytPoster(t.dataset.id, 'hqdefault'); } else t.remove(); return; }
     if (t.hasAttribute('data-fallback')) t.remove();
   }, true);
+  function sweep() { $$('img[data-fallback]').forEach(function (im) { if (im.complete && im.naturalWidth === 0) im.remove(); }); }
+  sweep(); window.addEventListener('load', sweep);
   $$('img[data-poster]').forEach(function (im) { im.addEventListener('load', function () { if (im.dataset.poster === '1' && im.naturalWidth <= 120) { im.dataset.poster = '2'; im.src = ytPoster(im.dataset.id, 'hqdefault'); } }); });
 
   /* ---- YouTube facade: loads the player only on click ---- */
