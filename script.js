@@ -25,9 +25,10 @@
       9: 'https://gentadeck.lemonsqueezy.com/checkout/buy/0bdadd62-0edb-4dd7-b0f3-3274b2f7af90',
       10: 'https://gentadeck.lemonsqueezy.com/checkout/buy/6fc8ce68-4b9c-4890-bc0d-8c814ee01f51',  
       11: 'https://gentadeck.lemonsqueezy.com/checkout/buy/17e49156-2521-4c1a-9449-9701d9f4234e',  
-      12: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c5693ad3-ecae-41b8-8c77-10f434c14a48',
-      13: 'https://gentadeck.lemonsqueezy.com/checkout/buy/036b88be-bfde-4dd2-9c12-a965b2c7552a',
-      14: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c809b7de-ad77-44d1-a17c-64ab23b7e148' 
+      12: https://gentadeck.lemonsqueezy.com/checkout/buy/9cb38892-0c9c-4528-9f01-49e22f4a1b23
+      13: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c5693ad3-ecae-41b8-8c77-10f434c14a48',
+      14: 'https://gentadeck.lemonsqueezy.com/checkout/buy/036b88be-bfde-4dd2-9c12-a965b2c7552a',
+	  15: 'https://gentadeck.lemonsqueezy.com/checkout/buy/c809b7de-ad77-44d1-a17c-64ab23b7e148'
     }
   };
   var PRICE = { 1: 19, 2: 34, 3: 43, 4: 49 };   // launch price in USD by number of decks (same as before)
@@ -41,7 +42,7 @@
     { slug: 'finance',            name: 'Finance',            title: 'Finance Presentation Template',            video: 'Y6ThP63pJlQ', p1: '#0B2A4A', p2: '#1596AB', slides: 109, charts: 44 },
     { slug: 'digital-marketing',  name: 'Digital Marketing',  title: 'Digital Marketing Presentation Template',  video: 'uw4VEY2uuqI', p1: '#2E1F6B', p2: '#E5487F', slides: 118, charts: 33 },
     { slug: 'business-plan',      name: 'Business Plan',      title: 'Business Plan Presentation Template',      video: 'b3C5iNvTvJs', p1: '#0F4C5C', p2: '#F2B84B', slides: 105, charts: 23 },
-    { slug: 'product-management', name: 'Product Management', title: 'Product Management Presentation Template', video: '',            p1: '#2B2F3A', p2: '#38BDF8', slides: 108, charts: 19 }
+    { slug: 'product-management', name: 'Product Management', title: 'Product Management Presentation Template', video: 'RCpK0tsQfGc', p1: '#2B2F3A', p2: '#38BDF8', slides: 108, charts: 19 }
   ];
   var COMBOS = ['A','B','C','D','AB','AC','AD','BC','BD','CD','ABC','ABD','ACD','BCD','ABCD']; // = variants 1..15
 
