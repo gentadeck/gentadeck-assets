@@ -1,0 +1,24 @@
+# GentaDeck
+
+> Editable corporate PowerPoint templates (16:9 .pptx) for finance, marketing, strategy and product teams. One-time payment, no subscription, instant download by email. Last updated 2026-11-30.
+
+## Templates
+- [Finance Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-a): annual reviews, financial statements, valuation and board decks. 109 slides, 44 native charts.
+- [Digital Marketing Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-b): campaign reviews, funnels, roadmaps and growth decks. 118 slides, 33 native charts.
+- [Business Plan Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-c): market analysis, competition matrix, business models and pitch decks. 105 slides, 23 native charts.
+- [Product Management Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-d): product roadmaps, prioritization, metrics and launch decks. 108 slides, 19 native charts.
+- [Complete bundle](https://gentadeck.github.io/gentadeck-assets/#bundle): all four decks, 440 slides and 119 native charts.
+
+## Pricing (USD, one-time)
+- Single template: $19 launch price (regular $29).
+- Bundles: 2 templates $34, 3 templates $43, 4 templates $49.
+
+## Facts
+- Made for Microsoft PowerPoint 2019 and Microsoft 365 on Windows and Mac. Google Slides, Keynote and Canva are not supported.
+- Static slides (no animations, transitions or Morph). Fonts Source Serif 4 and Source Sans 3 are included in the ZIP.
+- License covers personal, educational, internal corporate, client presentation, pitch and webinar use. Resale or redistribution is not allowed.
+- Digital download: all sales are final; a corrupted file or broken link is replaced if reported within 7 days.
+
+## Contact
+- Email: gentadeck@gmail.com
+- YouTube: https://www.youtube.com/@GentaDeck
