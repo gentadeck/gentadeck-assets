@@ -9,7 +9,8 @@
      ====================================================================== */
   var CHECKOUT = {
     provider: 'Lemon Squeezy',        // shown in the footer and policies. Polar.sh later: 'Polar'
-    // Variant number -> checkout URL. When you move to Polar.sh, replace these 15 strings. Nothing else changes.
+    // Variant number -> checkout URL. Migrasi Polar.sh (Januari 2027): ganti 15 link di bawah dengan Checkout Link Polar
+    // (https://buy.polar.sh/polar_cl_...) dan ubah provider menjadi 'Polar'. Domain Polar sudah diizinkan di CHECKOUT_ALLOW.
     //  1 Finance | 2 Digital Marketing | 3 Business Plan | 4 Product Management
     //  5 A+B | 6 A+C | 7 A+D | 8 B+C | 9 B+D | 10 C+D
     //  11 A+B+C | 12 A+B+D | 13 A+C+D | 14 B+C+D | 15 all four
@@ -53,7 +54,15 @@
   /* security helpers */
   function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safeYtId(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id)) ? String(id) : ''; }
-  function safeCheckout(u) { return typeof u === 'string' && /^https:\/\/[a-z0-9-]+\.lemonsqueezy\.com\/checkout\/buy\/[0-9a-f-]{36}$/i.test(u) ? u : ''; }
+  /* Allow-list checkout: hanya pola persis di bawah ini yang dipakai sebagai href.
+     - Lemon Squeezy: aktif sampai migrasi selesai (hapus barisnya setelah semua link diganti).
+     - Polar.sh: hanya host buy.polar.sh dan Checkout Link tetap (polar_cl_...). URL sesi sementara (polar_c_...) sengaja tidak diizinkan.
+     Jangan memakai embed checkout Polar (data-polar-checkout + script CDN): CSP script-src 'self' dan frame-src akan memblokirnya. Tautan biasa tidak terkena CSP. */
+  var CHECKOUT_ALLOW = [
+    /^https:\/\/[a-z0-9-]+\.lemonsqueezy\.com\/checkout\/buy\/[0-9a-f-]{36}$/i,
+    /^https:\/\/buy\.polar\.sh\/polar_cl_[A-Za-z0-9_-]{8,}$/
+  ];
+  function safeCheckout(u) { return typeof u === 'string' && u.length < 300 && CHECKOUT_ALLOW.some(function (re) { return re.test(u); }) ? u : ''; }
   function safeHttps(u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
   function safeEmail(m) { return /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(m) ? m : ''; }
   function imgUrl(d, n) { return MEDIA.dir + DECKS[d].slug + '-' + pad(n) + '.' + MEDIA.ext; }
