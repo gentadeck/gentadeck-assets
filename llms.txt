@@ -13,9 +13,12 @@
 - Single template: $19 launch price (regular $29).
 - Bundles: 2 templates $34, 3 templates $43, 4 templates $49.
 
+## Free sample
+- Free 5-slide sample (ZIP with fonts and Licenses.txt, same license terms): https://github.com/gentadeck/gentadeck-assets/releases/download/v1.0/GentaDeck_Free_Sample.zip
+
 ## Facts
 - Made for Microsoft PowerPoint 2019 and Microsoft 365 on Windows and Mac. Google Slides, Keynote and Canva are not supported.
-- Static slides (no animations, transitions or Morph). Fonts Source Serif 4 and Source Sans 3 are included in the ZIP.
+- Static slides (no animations, transitions or Morph). The ZIP contains the .pptx file, the fonts Source Serif 4 and Source Sans 3, and a Licenses.txt file.
 - The download contains no photographs (picture placeholders are empty) and includes a Licenses.txt file for fonts and icons. Preview photos and videos are for demonstration only; each preview video shows every slide of its template, sped up, with fictional sample data.
 - Preview case studies use public information about Uber, Duolingo, Airbnb and Dropbox for demonstration only; they are not included in the download, and GentaDeck is not affiliated with these companies.
 - License covers personal, educational, internal corporate, client presentation, pitch and webinar use. Resale or redistribution is not allowed.
