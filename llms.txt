@@ -1,13 +1,13 @@
 # GentaDeck
 
-> Editable corporate PowerPoint templates (16:9 .pptx) for finance, marketing, strategy and product teams. One-time payment, no subscription, instant download by email. Last updated 2026-11-30.
+> Editable corporate PowerPoint templates (16:9 .pptx) for finance, marketing, strategy and product teams. One-time payment, no subscription, instant download by email. Last updated 2026-12-03.
 
 ## Templates
-- [Finance Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-a): annual reviews, financial statements, valuation and board decks. 109 slides, 44 native charts.
-- [Digital Marketing Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-b): campaign reviews, funnels, roadmaps and growth decks. 118 slides, 33 native charts.
-- [Business Plan Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-c): market analysis, competition matrix, business models and pitch decks. 105 slides, 23 native charts.
-- [Product Management Presentation Template](https://gentadeck.github.io/gentadeck-assets/#template-d): product roadmaps, prioritization, metrics and launch decks. 108 slides, 19 native charts.
-- [Complete bundle](https://gentadeck.github.io/gentadeck-assets/#bundle): all four decks, 440 slides and 119 native charts.
+- [Finance Presentation Template](https://gentadeck.com/#template-a): annual reviews, financial statements, valuation and board decks. 109 slides, 44 native charts.
+- [Digital Marketing Presentation Template](https://gentadeck.com/#template-b): campaign reviews, funnels, roadmaps and growth decks. 118 slides, 33 native charts.
+- [Business Plan Presentation Template](https://gentadeck.com/#template-c): market analysis, competition matrix, business models and pitch decks. 105 slides, 23 native charts.
+- [Product Management Presentation Template](https://gentadeck.com/#template-d): product roadmaps, prioritization, metrics and launch decks. 108 slides, 19 native charts.
+- [Complete bundle](https://gentadeck.com/#bundle): all four decks, 440 slides and 119 native charts.
 
 ## Pricing (USD, one-time)
 - Single template: $19 launch price (regular $29).
