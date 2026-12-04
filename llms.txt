@@ -18,7 +18,7 @@
 
 ## Facts
 - Made for Microsoft PowerPoint 2019 and Microsoft 365 on Windows and Mac. Google Slides, Keynote and Canva are not supported.
-- Static slides (no animations, transitions or Morph). The ZIP contains the .pptx file, the fonts Source Serif 4 and Source Sans 3, and a Licenses.txt file.
+- Static slides (no animations, transitions or Morph). The ZIP contains the .pptx file, the fonts Source Serif 4 and Source Sans 3, a Read me first guide (PDF) and the license files (Licenses.txt and OFL.txt).
 - The download contains no photographs (picture placeholders are empty) and includes a Licenses.txt file for fonts and icons. Preview photos and videos are for demonstration only; each preview video shows every slide of its template, sped up, with fictional sample data.
 - Preview case studies use public information about Uber, Duolingo, Airbnb and Dropbox for demonstration only; they are not included in the download, and GentaDeck is not affiliated with these companies.
 - License covers personal, educational, internal corporate, client presentation, pitch and webinar use. Resale or redistribution is not allowed.

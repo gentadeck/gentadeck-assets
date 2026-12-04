@@ -59,14 +59,19 @@
      - Polar.sh: hanya host buy.polar.sh dan Checkout Link tetap (polar_cl_...). URL sesi sementara (polar_c_...) sengaja tidak diizinkan.
      Jangan memakai embed checkout Polar (data-polar-checkout + script CDN): CSP script-src 'self' dan frame-src akan memblokirnya. Tautan biasa tidak terkena CSP. */
   var CHECKOUT_ALLOW = [
-    /^https:\/\/[a-z0-9-]+\.lemonsqueezy\.com\/checkout\/buy\/[0-9a-f-]{36}$/i,
+    /^https:\/\/gentadeck\.lemonsqueezy\.com\/checkout\/buy\/[0-9a-f-]{36}$/i,
     /^https:\/\/buy\.polar\.sh\/polar_cl_[A-Za-z0-9_-]{8,}$/
   ];
   function safeCheckout(u) { return typeof u === 'string' && u.length < 300 && CHECKOUT_ALLOW.some(function (re) { return re.test(u); }) ? u : ''; }
   function safeHttps(u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
   function safeEmail(m) { return /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(m) ? m : ''; }
   function imgUrl(d, n) { return MEDIA.dir + DECKS[d].slug + '-' + pad(n) + '.' + MEDIA.ext; }
-  function ytPoster(id, q) { return 'https://i.ytimg.com/vi/' + id + '/' + (q || 'maxresdefault') + '.jpg'; }
+  function ytPoster(id, q) {
+    id = safeYtId(id); if (!id) return '';   /* hardening: ID selalu divalidasi sebelum masuk URL/innerHTML */
+    q = /^(maxresdefault|hqdefault|mqdefault)$/.test(q) ? q : 'maxresdefault';
+    return 'https://i.ytimg.com/vi/' + id + '/' + q + '.jpg';
+  }
+  function safeColor(c) { return /^#[0-9a-f]{3,8}$/i.test(String(c)) ? String(c) : ''; }
   function usd(x) { return '$' + x.toFixed(2); }
   function pct(was, now) { return Math.round((was - now) / was * 100); }
 
@@ -96,6 +101,24 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-variant]');
     if (a && a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); say('Checkout for this option opens soon. Email ' + EMAIL + ' to order now.'); }
+  });
+
+  /* ---- email: fallback for visitors without an email app (mailto does nothing there) ---- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var left = false;
+    function gone() { left = true; }
+    window.addEventListener('blur', gone, { once: true });
+    document.addEventListener('visibilitychange', gone, { once: true });
+    setTimeout(function () {
+      window.removeEventListener('blur', gone);
+      document.removeEventListener('visibilitychange', gone);
+      if (left) return;   /* an email app or tab took focus, so mailto worked */
+      var copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(EMAIL) : Promise.reject();
+      copied.then(function () { say('No email app opened? We copied ' + EMAIL + '. Paste it into your email.'); },
+                  function () { say('No email app opened? Write to ' + EMAIL + '.'); });
+    }, 1200);
   });
 
   /* ---- images: a missing file just leaves the deck-colour gradient ---- */
@@ -201,7 +224,7 @@
   }
   function renderStage() {
     var D = DECKS[cur.d], it = cur.items[cur.i];
-    lbFrame.style.setProperty('--p1', D.p1); lbFrame.style.setProperty('--p2', D.p2);
+    lbFrame.style.setProperty('--p1', safeColor(D.p1)); lbFrame.style.setProperty('--p2', safeColor(D.p2));
     if (it.t === 'v') {
       lbFrame.innerHTML = '<button class="vbtn" type="button" data-yt="' + esc(safeYtId(D.video)) + '" data-title="' + esc(D.title) + ' video" aria-label="Play video: ' + esc(D.title) + '"><img class="poster" data-poster="1" data-id="' + esc(safeYtId(D.video)) + '" src="' + ytPoster(safeYtId(D.video)) + '" alt="" width="1280" height="720"><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>';
     } else {
@@ -221,7 +244,7 @@
     lbStrip.innerHTML = '';
     cur.items.forEach(function (it, j) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'lb-th';
-      b.style.setProperty('--p1', D.p1); b.style.setProperty('--p2', D.p2);
+      b.style.setProperty('--p1', safeColor(D.p1)); b.style.setProperty('--p2', safeColor(D.p2));
       b.setAttribute('aria-label', it.t === 'v' ? 'Video preview' : 'Slide ' + it.n);
       b.innerHTML = it.t === 'v'
         ? '<img data-fallback loading="lazy" src="' + ytPoster(D.video, 'mqdefault') + '" alt=""><span class="mini-play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>'
